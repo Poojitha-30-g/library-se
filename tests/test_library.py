@@ -2,7 +2,10 @@ import unittest
 from src.library import Library
 
 class TestLibrarySprint1(unittest.TestCase):
-
+# --------------------
+    # Sprint-1 Tests
+    # --------------------
+   
     def test_add_book_success(self):
         lib = Library()
         lib.add_book("1", "Python", "Guido")
@@ -16,3 +19,25 @@ class TestLibrarySprint1(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# --------------------
+# Sprint-2 Tests
+# --------------------
+def test_borrow_available_book(self):
+    lib = Library()
+    lib.add_book("1", "Python", "Guido")
+    lib.borrow_book("1")
+    self.assertTrue(lib.books["1"]["borrowed"])
+
+def test_borrow_unavailable_book(self):
+    lib = Library()
+    lib.add_book("1", "Python", "Guido")
+    lib.borrow_book("1")
+    with self.assertRaises(ValueError):
+        lib.borrow_book("1")
+
+def test_return_book(self):
+    lib = Library()
+    lib.add_book("1", "Python", "Guido")
+    lib.borrow_book("1")
+    lib.return_book("1")
+    self.assertFalse(lib.books["1"]["borrowed"])

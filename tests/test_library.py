@@ -41,3 +41,16 @@ def test_return_book(self):
     lib.borrow_book("1")
     lib.return_book("1")
     self.assertFalse(lib.books["1"]["borrowed"])
+    # --------------------
+    # Sprint-3 Tests
+    # --------------------
+    def test_report_contains_header(self):
+        lib = Library()
+        report = lib.generate_report()
+        self.assertIn("Book ID | Title | Author | Status", report)
+
+    def test_report_contains_book(self):
+        lib = Library()
+        lib.add_book("1", "Python", "Guido")
+        report = lib.generate_report()
+        self.assertIn("Python", report)
